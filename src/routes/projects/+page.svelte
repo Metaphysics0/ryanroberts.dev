@@ -33,6 +33,13 @@
 			description: 'A community-driven app for discovering and sharing open tunings on the guitar.',
 			url: 'https://open-tunings.vercel.app/create',
 			tech: ['SvelteKit', 'TypeScript']
+		},
+		{
+			name: 'Noodlerator',
+			description:
+				'A math rock riff generator. Writes original two-guitar riffs, plays the tab in your browser and exports to Guitar Pro.',
+			url: '/noodlerator',
+			tech: ['SvelteKit', 'TypeScript', 'alphaTab']
 		}
 	];
 </script>
@@ -51,7 +58,7 @@
 				<a
 					href={project.url}
 					target="_blank"
-					rel="noopener noreferrer"
+					rel="external noopener noreferrer"
 					class="text-lg font-medium text-neutral-950 underline underline-offset-2 transition-colors hover:text-blue-600"
 				>
 					{project.name}

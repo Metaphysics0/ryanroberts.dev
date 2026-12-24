@@ -1,0 +1,19 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"rewrites": [
+		{
+			"source": "/noodlerator",
+			"destination": "https://noodlerator.vercel.app/noodlerator"
+		},
+		{
+			"source": "/noodlerator/:path*",
+			"destination": "https://noodlerator.vercel.app/noodlerator/:path*"
+		}
+	],
+	"headers": [
+		{
+			"source": "/noodlerator/:path*",
+			"headers": [{ "key": "x-vercel-enable-rewrite-caching", "value": "1" }]
+		}
+	]
+}
