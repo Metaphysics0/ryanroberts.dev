@@ -1,8 +1,6 @@
 {
 	"$schema": "https://openapi.vercel.sh/vercel.json",
-	"redirects": [
-		{ "source": "/noodlerator/", "destination": "/noodlerator", "permanent": false }
-	],
+	"redirects": [{ "source": "/noodlerator/", "destination": "/noodlerator", "permanent": false }],
 	"rewrites": [
 		{
 			"source": "/noodlerator",
