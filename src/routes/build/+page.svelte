@@ -66,7 +66,7 @@
 
 <SEO
 	title="Ryan Roberts · I build web apps people use every day"
-	description="Senior software engineer. 15 years writing code, 7 of them full-time in industry. Web apps, mobile apps, AI features, payments, e-commerce and games."
+	description="Senior software engineer. 15 years writing code, 6+ of them full-time in industry. Web apps, mobile apps, AI features, payments, e-commerce and games."
 	url="/build"
 />
 
@@ -101,7 +101,7 @@
 			<div class="hero-copy">
 				<h1><span>I build web apps</span><br /><span class="hl">people use every day.</span></h1>
 				<p class="lede">
-					I’m a senior software engineer. I’ve been writing code for 15 years, 7 of them full-time
+					I’m a senior software engineer. I’ve been writing code for 15 years, 6+ of them full-time
 					in industry. I’ve built products that
 					<strong>thousands of people use every day</strong>, from AI apps to online stores. I can
 					build yours, from first sketch to launch.
@@ -186,8 +186,8 @@
 			<div>
 				<p>
 					<strong>I’m Ryan.</strong> I’ve been writing code for 15 years and shipping web and mobile products
-					full-time for 7, mostly TypeScript front to back. In my current role I built an AI product from
-					zero to market-leading. I also play guitar, which is where Songsterr Downloader and Fretwise
+					full-time for 6+, mostly TypeScript front to back. In my current role I built an AI product
+					from zero to market-leading. I also play guitar, which is where Songsterr Downloader and Fretwise
 					started.
 				</p>
 				<p class="muted">

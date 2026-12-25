@@ -39,7 +39,7 @@
 			name: 'RizzGPT',
 			description:
 				'An all-in-one dating automation platform powered by AI to help users craft better conversations.',
-			url: 'https://rizzb0t.com',
+			url: 'https://github.com/Metaphysics0/rizzGPT',
 			tech: ['SvelteKit', 'Gemini', 'TypeScript']
 		},
 		{
