@@ -1,5 +1,5 @@
-import { json, type RequestHandler } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import type { RequestHandler } from '@sveltejs/kit';
+import { CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL, RESEND_API_KEY } from '$app/env/private';
 
 // The rest of the site is prerendered; this endpoint has to run on the server.
 export const prerender = false;
@@ -36,22 +36,22 @@ function field(data: Record<string, unknown>, key: string, max: number): string 
 export const POST: RequestHandler = async ({ request, url, getClientAddress }) => {
 	// Only accept sends from this site's own pages.
 	if (request.headers.get('origin') !== url.origin) {
-		return json({ error: 'Send the form from ryanroberts.dev.' }, { status: 403 });
+		return Response.json({ error: 'Send the form from ryanroberts.dev.' }, { status: 403 });
 	}
 
 	let data: Record<string, unknown>;
 	try {
 		data = await request.json();
 	} catch {
-		return json({ error: 'Send the form as JSON.' }, { status: 400 });
+		return Response.json({ error: 'Send the form as JSON.' }, { status: 400 });
 	}
 
 	// Honeypot: people never see this field, so anything in it came from a bot.
-	if (field(data, 'website', 200)) return json({ ok: true });
+	if (field(data, 'website', 200)) return Response.json({ ok: true });
 
 	// People take more than a few seconds to fill in the form; scripts usually don't.
 	const startedAt = typeof data.startedAt === 'number' ? data.startedAt : 0;
-	if (!startedAt || Date.now() - startedAt < MIN_FILL_MS) return json({ ok: true });
+	if (!startedAt || Date.now() - startedAt < MIN_FILL_MS) return Response.json({ ok: true });
 
 	const name = field(data, 'name', MAX.name);
 	const email = field(data, 'email', MAX.email);
@@ -60,10 +60,13 @@ export const POST: RequestHandler = async ({ request, url, getClientAddress }) =
 	const start = field(data, 'start', MAX.choice);
 
 	if (!name || !idea) {
-		return json({ error: 'Add your name and a few words about the project.' }, { status: 400 });
+		return Response.json(
+			{ error: 'Add your name and a few words about the project.' },
+			{ status: 400 }
+		);
 	}
 	if (!EMAIL_PATTERN.test(email)) {
-		return json({ error: 'Check your email address so I can reply.' }, { status: 400 });
+		return Response.json({ error: 'Check your email address so I can reply.' }, { status: 400 });
 	}
 
 	const now = Date.now();
@@ -71,7 +74,7 @@ export const POST: RequestHandler = async ({ request, url, getClientAddress }) =
 	const perIp = allow(sendsByIp.get(ip) ?? [], PER_IP, now);
 	sendsByIp.set(ip, perIp.recent);
 	if (!perIp.ok) {
-		return json(
+		return Response.json(
 			{ error: 'You’ve sent a few messages already. I’ll reply to those first.' },
 			{ status: 429 }
 		);
@@ -79,14 +82,13 @@ export const POST: RequestHandler = async ({ request, url, getClientAddress }) =
 	const total = allow(recentSends, PER_INSTANCE, now);
 	recentSends = total.recent;
 	if (!total.ok) {
-		return json({ error: 'The form is busy right now.' }, { status: 429 });
+		return Response.json({ error: 'The form is busy right now.' }, { status: 429 });
 	}
 	if (sendsByIp.size > 5000) sendsByIp.clear();
 
-	const { RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = env;
 	if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) {
 		console.error('Contact form is missing RESEND_API_KEY, CONTACT_TO_EMAIL or CONTACT_FROM_EMAIL');
-		return json({ error: 'Email isn’t set up yet.' }, { status: 503 });
+		return Response.json({ error: 'Email isn’t set up yet.' }, { status: 503 });
 	}
 
 	const response = await fetch('https://api.resend.com/emails', {
@@ -113,8 +115,8 @@ export const POST: RequestHandler = async ({ request, url, getClientAddress }) =
 
 	if (!response.ok) {
 		console.error('Resend rejected the contact email', response.status, await response.text());
-		return json({ error: 'The message didn’t go through.' }, { status: 502 });
+		return Response.json({ error: 'The message didn’t go through.' }, { status: 502 });
 	}
 
-	return json({ ok: true });
+	return Response.json({ ok: true });
 };

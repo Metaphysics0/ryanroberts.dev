@@ -1,25 +1,39 @@
 <script lang="ts">
+	// The first three are hand-picked. The rest run from most to least recently worked on.
 	const projects = [
+		{
+			name: 'Chonerator',
+			description:
+				'A CHON tribute. Writes new two-guitar riffs in the feel of songs you love, plays the tab in your browser and exports to Guitar Pro.',
+			url: '/chonerator',
+			tech: ['SvelteKit', 'TypeScript', 'alphaTab']
+		},
 		{
 			name: 'Songsterr Downloader',
 			description:
-				"The world's most popular site for Guitar Pro files. Scaled to 500K+ daily users, ranked #1 on Google, and generates recurring revenue.",
+				"The world's most popular site for Guitar Pro files. Scaled to 10,000+ daily users, ranked #1 on Google, and generates recurring revenue.",
 			url: 'https://songsterr-downloader.com',
 			tech: ['SvelteKit', 'Vercel']
 		},
 		{
-			name: 'TLDR Summarizer',
-			description:
-				'A mobile app that summarizes lengthy content into quick, digestible takeaways. Live on the App Store',
-			url: 'https://github.com/Metaphysics0/tldr-summarizer',
-			tech: ['React Native', 'TypeScript']
+			name: 'Open Tunings',
+			description: 'A community-driven app for discovering and sharing open tunings on the guitar.',
+			url: 'https://open-tunings.vercel.app/create',
+			tech: ['SvelteKit', 'TypeScript']
 		},
 		{
-			name: 'Skeleton.dev',
+			name: 'Fretwise.ai',
 			description:
-				'Early contributor to the most popular Svelte UI component library, helping shape the ecosystem for Svelte developers.',
-			url: 'https://github.com/skeletonlabs/skeleton',
-			tech: ['Svelte', 'TypeScript', 'Tailwind']
+				'AI music transcription. Drop in a song or paste a link, and get playable guitar tabs and MIDI in seconds.',
+			url: 'https://fretwise.ai',
+			tech: ['SvelteKit', 'Cloudflare', 'Modal']
+		},
+		{
+			name: 'TwinSpeak',
+			description:
+				'AI voice cloning. Upload or record a few seconds of a voice, paste a script, and get realistic speech back.',
+			url: 'https://twinspeak.ai',
+			tech: ['SvelteKit', 'Cloudflare', 'fal.ai']
 		},
 		{
 			name: 'RizzGPT',
@@ -29,17 +43,11 @@
 			tech: ['SvelteKit', 'Gemini', 'TypeScript']
 		},
 		{
-			name: 'Open Tunings',
-			description: 'A community-driven app for discovering and sharing open tunings on the guitar.',
-			url: 'https://open-tunings.vercel.app/create',
-			tech: ['SvelteKit', 'TypeScript']
-		},
-		{
-			name: 'Chonerator',
+			name: 'TLDR Summarizer',
 			description:
-				'A CHON tribute. Writes new two-guitar riffs in the feel of songs you love, plays the tab in your browser and exports to Guitar Pro.',
-			url: '/chonerator',
-			tech: ['SvelteKit', 'TypeScript', 'alphaTab']
+				'A mobile app that summarizes lengthy content into quick, digestible takeaways. Live on the App Store',
+			url: 'https://github.com/Metaphysics0/tldr-summarizer',
+			tech: ['React Native', 'TypeScript']
 		}
 	];
 </script>

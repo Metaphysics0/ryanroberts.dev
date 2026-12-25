@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
-	import type { ThoughtFrontmatter } from '$lib/types';
+	import type { ThoughtFrontmatter } from '#lib/types.ts';
 
 	let { data } = $props();
 
@@ -49,7 +49,7 @@
 		</time>
 	</header>
 
-	<div class="prose prose-neutral max-w-none">
+	<div class="prose max-w-none prose-neutral">
 		{#if Content}
 			<Content />
 		{/if}

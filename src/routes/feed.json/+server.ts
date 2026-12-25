@@ -1,4 +1,4 @@
-import { getThoughts } from '$lib/server/thoughts';
+import { getThoughts } from '#lib/server/thoughts.ts';
 import type { RequestHandler } from './$types';
 
 const siteUrl = 'https://ryanroberts.dev';

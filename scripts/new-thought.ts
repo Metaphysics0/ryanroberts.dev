@@ -15,7 +15,7 @@ async function main() {
 					message: 'Title:',
 					placeholder: 'My awesome thought',
 					validate: (value) => {
-						if (!value.trim()) return 'Title is required';
+						if (!value?.trim()) return 'Title is required';
 					}
 				}),
 			description: () =>
@@ -23,7 +23,7 @@ async function main() {
 					message: 'Description:',
 					placeholder: 'A brief description of this thought',
 					validate: (value) => {
-						if (!value.trim()) return 'Description is required';
+						if (!value?.trim()) return 'Description is required';
 					}
 				}),
 			slug: ({ results }) =>
@@ -35,7 +35,7 @@ async function main() {
 						.replace(/[^a-z0-9]+/g, '-')
 						.replace(/^-|-$/g, ''),
 					validate: (value) => {
-						if (!value.trim()) return 'Slug is required';
+						if (!value?.trim()) return 'Slug is required';
 						if (!/^[a-z0-9-]+$/.test(value))
 							return 'Slug must be lowercase alphanumeric with hyphens';
 					}

@@ -1,4 +1,4 @@
-import type { ThoughtMeta, ThoughtFrontmatter } from '$lib/types';
+import type { ThoughtMeta, ThoughtFrontmatter } from '#lib/types.ts';
 import type { Component } from 'svelte';
 
 const thoughtModules = import.meta.glob<{ default: Component; metadata: ThoughtFrontmatter }>(

@@ -1,9 +1,16 @@
 <script lang="ts">
-	import SEO from '$lib/components/SEO.svelte';
+	import SEO from '#lib/components/SEO.svelte';
 	import { onMount } from 'svelte';
-	import { replaceState } from '$app/navigation';
-	import headshot from '$lib/assets/headshot-portrait.jpg';
-	import { LINKEDIN, GITHUB, CASE_STUDIES, CAPABILITIES, OFFERS, STEPS } from '$lib/build/content';
+	import { goto } from '$app/navigation';
+	import headshot from '#lib/assets/headshot-portrait.jpg';
+	import {
+		LINKEDIN,
+		GITHUB,
+		CASE_STUDIES,
+		CAPABILITIES,
+		OFFERS,
+		STEPS
+	} from '#lib/build/content.ts';
 
 	const STRINGS = ['e', 'B', 'G', 'D', 'A', 'E'];
 	const HERO_FRETS = [
@@ -23,7 +30,7 @@
 		event.preventDefault();
 		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-		replaceState(link.hash, {});
+		goto(link.hash, { shallow: true, replace: true });
 	}
 
 	let name = $state('');
@@ -59,7 +66,7 @@
 
 <SEO
 	title="Ryan Roberts · I build web apps people use every day"
-	description="Senior software engineer with 10 years of experience. Web apps, mobile apps, AI features, payments, e-commerce and games."
+	description="Senior software engineer. 15 years writing code, 7 of them full-time in industry. Web apps, mobile apps, AI features, payments, e-commerce and games."
 	url="/build"
 />
 
@@ -94,7 +101,8 @@
 			<div class="hero-copy">
 				<h1><span>I build web apps</span><br /><span class="hl">people use every day.</span></h1>
 				<p class="lede">
-					I’m a senior software engineer with 10 years of experience. I’ve built products that
+					I’m a senior software engineer. I’ve been writing code for 15 years, 7 of them full-time
+					in industry. I’ve built products that
 					<strong>thousands of people use every day</strong>, from AI apps to online stores. I can
 					build yours, from first sketch to launch.
 				</p>
@@ -118,7 +126,7 @@
 
 		<div id="work">
 			{#each CASE_STUDIES as cs, i (cs.id)}
-				<section class="case" class:flip={i % 2 === 1}>
+				<section class={['case', { flip: i % 2 === 1 }]}>
 					<div class="case-copy">
 						<div class="label">{cs.label}</div>
 						<h2>
@@ -177,9 +185,10 @@
 			<img src={headshot} alt="Ryan Roberts" width="160" height="200" />
 			<div>
 				<p>
-					<strong>I’m Ryan.</strong> I’ve spent 10 years shipping web and mobile products, mostly TypeScript
-					front to back. In my current role I built an AI product from zero to market-leading. I also
-					play guitar, which is where Songsterr Downloader and Fretwise started.
+					<strong>I’m Ryan.</strong> I’ve been writing code for 15 years and shipping web and mobile products
+					full-time for 7, mostly TypeScript front to back. In my current role I built an AI product from
+					zero to market-leading. I also play guitar, which is where Songsterr Downloader and Fretwise
+					started.
 				</p>
 				<p class="muted">
 					I take on a small number of projects at a time so each one gets real attention.

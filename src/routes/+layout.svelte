@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import Nav from '$lib/components/Nav.svelte';
+	import Nav from '#lib/components/Nav.svelte';
 	import './layout.css';
 
 	let { children } = $props();
@@ -10,7 +10,8 @@
 	const isStandalone = $derived(page.url.pathname.startsWith('/build'));
 
 	onNavigate((navigation) => {
-		if (!document.startViewTransition) return;
+		// Shallow navigations stay on the page, such as the in-page links on /build.
+		if (navigation.shallow || !document.startViewTransition) return;
 
 		return new Promise((resolve) => {
 			document.startViewTransition(async () => {

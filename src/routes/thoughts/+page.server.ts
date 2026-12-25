@@ -1,4 +1,4 @@
-import { getThoughts } from '$lib/server/thoughts';
+import { getThoughts } from '#lib/server/thoughts.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => {
