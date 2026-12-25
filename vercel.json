@@ -1,16 +1,9 @@
 {
 	"$schema": "https://openapi.vercel.sh/vercel.json",
 	"redirects": [
-		{
-			"source": "/chonerator/",
-			"destination": "/chonerator",
-			"permanent": false
-		},
-		{
-			"source": "/noodlerator/",
-			"destination": "/noodlerator",
-			"permanent": false
-		}
+		{ "source": "/chonerator/", "destination": "/chonerator", "permanent": false },
+		{ "source": "/noodlerator", "destination": "/chonerator", "permanent": true },
+		{ "source": "/noodlerator/", "destination": "/chonerator", "permanent": true }
 	],
 	"rewrites": [
 		{
@@ -20,34 +13,12 @@
 		{
 			"source": "/chonerator/:path*",
 			"destination": "https://chonerator.vercel.app/chonerator/:path*"
-		},
-		{
-			"source": "/noodlerator",
-			"destination": "https://noodlerator.vercel.app/noodlerator"
-		},
-		{
-			"source": "/noodlerator/:path*",
-			"destination": "https://noodlerator.vercel.app/noodlerator/:path*"
 		}
 	],
 	"headers": [
 		{
 			"source": "/chonerator/:path*",
-			"headers": [
-				{
-					"key": "x-vercel-enable-rewrite-caching",
-					"value": "1"
-				}
-			]
-		},
-		{
-			"source": "/noodlerator/:path*",
-			"headers": [
-				{
-					"key": "x-vercel-enable-rewrite-caching",
-					"value": "1"
-				}
-			]
+			"headers": [{ "key": "x-vercel-enable-rewrite-caching", "value": "1" }]
 		}
 	]
 }

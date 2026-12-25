@@ -35,10 +35,10 @@
 			tech: ['SvelteKit', 'TypeScript']
 		},
 		{
-			name: 'Noodlerator',
+			name: 'Chonerator',
 			description:
-				'A math rock riff generator. Writes original two-guitar riffs, plays the tab in your browser and exports to Guitar Pro.',
-			url: '/noodlerator',
+				'A CHON tribute. Writes new two-guitar riffs in the feel of songs you love, plays the tab in your browser and exports to Guitar Pro.',
+			url: '/chonerator',
 			tech: ['SvelteKit', 'TypeScript', 'alphaTab']
 		}
 	];
