@@ -6,9 +6,7 @@
 <div class="space-y-8">
 	<h1 class="text-2xl font-semibold tracking-tight text-neutral-950">Random</h1>
 
-	<p class="text-neutral-700">
-		A collection of miscellaneous things that don't fit anywhere else.
-	</p>
+	<p class="text-neutral-700">A collection of miscellaneous things that don't fit anywhere else.</p>
 
 	<section class="space-y-4">
 		<h2 class="text-lg font-medium text-neutral-900">Music</h2>

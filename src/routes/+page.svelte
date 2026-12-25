@@ -1,5 +1,5 @@
 <script>
-	import cvPdf from '$lib/assets/cv.pdf';
+	import cvPdf from '#lib/assets/cv.pdf';
 
 	const SOCIAL_LINKS = [
 		{
@@ -11,8 +11,10 @@
 			href: 'https://linkedin.com/in/ryanroberts0'
 		},
 		{
+			// Goes to the contact form, so the address stays off the page.
 			label: 'Email',
-			href: 'https://linkedin.com/in/ryanroberts0'
+			href: '/build#contact',
+			internal: true
 		},
 		{
 			label: 'CV',
@@ -47,8 +49,8 @@
 		{#each SOCIAL_LINKS as socialLink}
 			<a
 				href={socialLink.href}
-				target="_blank"
-				rel="noopener noreferrer"
+				target={socialLink.internal ? undefined : '_blank'}
+				rel={socialLink.internal ? undefined : 'noopener noreferrer'}
 				class="text-neutral-600 transition-colors hover:text-neutral-950"
 			>
 				{socialLink.label}

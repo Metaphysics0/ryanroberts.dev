@@ -1,7 +1,7 @@
 // Copy for the /build hire page.
-import songsterrShot from '$lib/assets/work/songsterr-downloader.jpg';
-import fretwiseShot from '$lib/assets/work/fretwise.jpg';
-import todaShot from '$lib/assets/work/toda.jpg';
+import songsterrShot from '#lib/assets/work/songsterr-downloader.jpg';
+import fretwiseShot from '#lib/assets/work/fretwise.jpg';
+import todaShot from '#lib/assets/work/toda.jpg';
 
 export const LINKEDIN = 'https://linkedin.com/in/ryanroberts0';
 export const GITHUB = 'https://github.com/Metaphysics0';
@@ -28,7 +28,7 @@ export const CASE_STUDIES: CaseStudy[] = [
 		summary:
 			'A SvelteKit app that turns any Songsterr tab into a Guitar Pro or MIDI file, entirely in the browser. When the source site started blocking servers, I rebuilt the flow around a bookmarklet within days so users never lost access.',
 		stack: ['SvelteKit', 'TypeScript', 'alphaTab', 'Vercel'],
-		metrics: ['10,000 daily users', '300+ GitHub stars'],
+		metrics: ['10,000+ daily users', '300+ GitHub stars'],
 		image: {
 			src: songsterrShot,
 			alt: 'Songsterr Downloader with a song loaded and Guitar Pro and MIDI download buttons'

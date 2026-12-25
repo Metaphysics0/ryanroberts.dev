@@ -20,7 +20,10 @@
 		{@render children()}
 	</a>
 {:else}
-	<a href={href} class="text-blue-600 underline underline-offset-2 transition-colors hover:text-blue-700">
+	<a
+		{href}
+		class="text-blue-600 underline underline-offset-2 transition-colors hover:text-blue-700"
+	>
 		{@render children()}
 	</a>
 {/if}

@@ -1,4 +1,4 @@
-import { getThoughtMeta, getAllSlugs } from '$lib/server/thoughts';
+import { getThoughtMeta, getAllSlugs } from '#lib/server/thoughts.ts';
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad, EntryGenerator } from './$types';
 
